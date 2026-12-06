@@ -1,0 +1,63 @@
+{
+  "status": "FINITE_KD11_PROTOTYPE_QUALIFICATION_REPORT_RECONCILED",
+  "candidate_bit": "evidence/kd11-buffer16-bitstream-s10-v1-20261204/artifacts/kd11-buffer16-v2.bit",
+  "candidate_sha256": "c2c17f8f1c985d1f4bb54b1fdc13d40f76995eb4d8af4b27c77474f89e9b21f8",
+  "main_compilation_inputs": 241,
+  "resources_after_synthesis": {
+    "Slice LUTs": {
+      "used": 54195.0,
+      "limit": 134600
+    },
+    "Slice Registers": {
+      "used": 90220.0,
+      "limit": 269200
+    },
+    "Block RAM Tile": {
+      "used": 68.0,
+      "limit": 365
+    },
+    "DSPs": {
+      "used": 64.0,
+      "limit": 740
+    },
+    "GTPE2_CHANNEL": {
+      "used": 3.0,
+      "limit": 16
+    },
+    "BUFGCTRL": {
+      "used": 29.0,
+      "limit": 32
+    },
+    "PLLE2_ADV": {
+      "used": 8.0,
+      "limit": 10
+    },
+    "MMCME2_ADV": {
+      "used": 0.0,
+      "limit": 10
+    }
+  },
+  "route_timing": {
+    "wns_ns": 0.026,
+    "tns_ns": 0.0,
+    "setup_failing": 0,
+    "whs_ns": 0.056,
+    "ths_ns": 0.0,
+    "hold_failing": 0,
+    "wpws_ns": 2.0,
+    "pulse_failing": 0
+  },
+  "physical_receipt": "evidence/kd11-capacity8-native-load-v1-20261204/completion-receipt.json",
+  "retained": "KD09_GOLDEN_RESTORED",
+  "leases_released": true,
+  "limits": [
+    "Configured offered rate, not maximum measured throughput",
+    "Finite acquisition windows include drain/idle tails",
+    "648Mb/s RAMP virtual-output failure preserved",
+    "No full4096-frame physical phase replay in isolated model",
+    "No coldboot/flash/persistent deployment qualification"
+  ],
+  "hardware_access_this_handoff": false,
+  "public_reporting_package": "evidence/linkedin-stats-20261204-capacity8/completion.json",
+  "reporting_complete": true
+}

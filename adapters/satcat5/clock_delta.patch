@@ -1,0 +1,86 @@
+--- upstream/switch_core.vhd
++++ adapted/switch_core.vhd
+@@ -170,12 +170,15 @@
+     OBUF_PACKETS    : positive := 32;   -- Output buffer max packets
+     IGMP_TIMEOUT    : natural := 0;     -- IGMP timeout (0 = disable)
+     PTP_MIXED_STEP  : boolean := true;  -- Support PTP format conversion?
++    FLOOD_ONLY      : boolean := false; -- Eliminate FDB hardware
+     MAC_TABLE_EDIT  : boolean := true;  -- Manual read/write of MAC table?
+     MAC_TABLE_SIZE  : positive := 64;   -- Max stored MAC addresses
+     PRI_TABLE_SIZE  : natural := 16);   -- Max high-priority EtherTypes
+     port (
++    forward_en      : in std_logic_vector(PORT_COUNT+PORTX_COUNT-1 downto 0) := (others=>'1');
+     -- Switch ports (0-1 Gbps)
+     ports_rx_data   : in  array_rx_m2s(PORT_COUNT-1 downto 0) := (others => RX_M2S_IDLE);
++    ports_rx_abort  : in  std_logic_vector(PORT_COUNT-1 downto 0) := (others=>'0');
+     ports_tx_data   : out array_tx_s2m(PORT_COUNT-1 downto 0);
+     ports_tx_ctrl   : in  array_tx_m2s(PORT_COUNT-1 downto 0) := (others => TX_M2S_IDLE);
+ 
+@@ -188,6 +191,7 @@
+     err_ports       : out array_port_error(PORTX_COUNT+PORT_COUNT-1 downto 0);
+     err_switch      : out switch_error_t;
+     errvec_t        : out switch_errvec_t;  -- Legacy compatibility
++    rx_diag_events  : out std_logic_vector(5*PORT_COUNT-1 downto 0) := (others=>'0');
+ 
+     -- Configuration interface
+     cfg_cmd         : in  cfgbus_cmd := CFGBUS_CMD_NULL;
+@@ -398,6 +402,14 @@
+ ----------------------------- INPUT LOGIC ---------------------------
+ -- For each 1Gbps input port...
+ gen_input : for n in PORT_COUNT-1 downto 0 generate
++    signal rx_macerr_q : std_logic := '0';
++begin
++    -- Register the preamble block's error-level expression in its own domain.
++    process(ports_rx_data(n).clk) begin
++        if rising_edge(ports_rx_data(n).clk) then
++            rx_macerr_q <= ports_rx_data(n).rxerr;
++        end if;
++    end process;
+     -- Force clock assignment, as a workaround for bugs in Vivado XSIM.
+     -- Clocks that come directly from a record do not correctly propagate
+     -- process sensitivity events in XSIM 2015.4 and 2016.3.
+@@ -413,6 +425,7 @@
+         PORT_INDEX      => n,
+         PTP_DOPPLER     => PTP_DOPPLER,
+         STRIP_FCS       => STRIP_FCS,
++        ALLOW_MCTRL     => FLOOD_ONLY,
+         SUPPORT_LOG     => SUPPORT_LOG,
+         SUPPORT_PAUSE   => SUPPORT_PAUSE,
+         SUPPORT_PTP     => SUPPORT_PTP,
+@@ -424,11 +437,13 @@
+         IBUF_KBYTES     => IBUF_KBYTES,
+         IBUF_PACKETS    => IBUF_PACKETS)
+         port map(
+-        rx_clk          => pktin_clk(n),
++        rx_clk          => ports_rx_data(n).clk,
+         rx_data         => ports_rx_data(n).data,
+         rx_last         => ports_rx_data(n).last,
+         rx_write        => ports_rx_data(n).write,
+-        rx_macerr       => ports_rx_data(n).rxerr,
++        rx_macerr       => rx_macerr_q,
++        rx_abort        => ports_rx_abort(n),
++        diag_events     => rx_diag_events(5*n+4 downto 5*n),
+         rx_rate         => ports_rx_data(n).rate,
+         rx_tsof         => ports_rx_data(n).tsof,
+         rx_tfreq        => ports_rx_data(n).tfreq,
+@@ -468,6 +483,7 @@
+         PORT_INDEX      => PORT_COUNT+n,
+         PTP_DOPPLER     => PTP_DOPPLER,
+         STRIP_FCS       => STRIP_FCS,
++        ALLOW_MCTRL     => FLOOD_ONLY,
+         SUPPORT_LOG     => SUPPORT_LOG,
+         SUPPORT_PAUSE   => SUPPORT_PAUSE,
+         SUPPORT_PTP     => SUPPORT_PTP,
+@@ -549,10 +565,12 @@
+     MAX_FRM_BYTES   => get_max_frame,
+     MAC_TABLE_SIZE  => MAC_TABLE_SIZE,
+     MAC_TABLE_EDIT  => MAC_TABLE_EDIT,
++    FLOOD_ONLY      => FLOOD_ONLY,
+     IGMP_TIMEOUT    => IGMP_TIMEOUT,
+     PTP_MIXED_STEP  => PTP_MIXED_STEP,
+     PRI_TABLE_SIZE  => get_pri_table_size)
+     port map(
++    forward_en      => forward_en,
+     in_psrc         => sched_select,
+     in_data         => sched_data,
+     in_meta         => sched_meta,

@@ -1,0 +1,108 @@
+{
+  "project_version": "prototype-v0.1-development",
+  "target": {
+    "physical_ports": 11,
+    "cpu_ports": 1,
+    "excluded": [
+      "SFP3"
+    ],
+    "part": "xc7a200tffg1156-3"
+  },
+  "product_acceptance": "NOT_PASSED",
+  "stages": {
+    "ip_survey": "COMPLETED",
+    "three_candidate_measured_comparison": "COMPLETED",
+    "standalone_dataplane_simulation": "PASS_DIRECTED",
+    "scaling_synthesis_2_4_8_11_12_with_cpu": "COMPLETED",
+    "selected_11_port_routing": "PASS_RXDIAG_V1_BOTH_MODES_INTERNAL_BOUNDS_BOUNDARY_OPEN",
+    "selected_11_port_sustained_simulation": "PASS_RXDIAG_V1_256_FRAMES_PER_PORT_CONGESTION_RECOVERY",
+    "soc_coimplementation": "NOT_RUN",
+    "hardware": "PARTIAL_PASS_PANEL3_PCS_FRAMES_COUNTERS_SINGLE_PAIR_FULL_DUPLEX",
+    "phase_offset_directed_2_cpu": "PASS",
+    "global_sys_clock_wiring_audit": "PASS_BOTH_MODES",
+    "cdc_signoff": "DIGITAL_ENDPOINTS_REVIEWED_PHYSICAL_BOUNDS_PASS_BOARD_OPEN",
+    "baseline_11_port_sustained_simulation": "PASS_256_FRAMES_PER_PORT_CONGESTION_RECOVERY_PRE_CDC_REPAIR",
+    "cdc_unit_regressions": "PASS_GRAY_FIFO_RESET_SNAPSHOT_WATCHDOG",
+    "asynchronous_switch_2_cpu": "PASS_LEARNING_AND_FLOOD_CDC_V3",
+    "asynchronous_switch_11_cpu": "CDC_V3_BASELINE_PASS_RXER_V1_HAS_SEPARATE_11_PORT_ERROR_INJECTION",
+    "offline_vlan_fixture_and_pcie_inventory": "PASS_9_OFFLINE_TESTS_NOT_HARDWARE",
+    "phy_rx_error_packet_rejection": "PASS_6_UNIT_WIDTHS_2_AND_11_LEARNING_2_FLOOD_WITH_RECOVERY",
+    "rxer_revision_async_2_cpu": "PASS"
+  },
+  "remaining": [
+    "Timed MAC aging",
+    "Platform clock/SFP/I2C/reset startup and board-safe top",
+    "Final platform/integration boundary timing, DRC and hardware CDC qualification",
+    "Physical media/AN/forced-link/CDR qualification",
+    "Long-duration EKF traffic validation",
+    "Actual four-core SoC coimplementation",
+    "Remaining TX/byte/FDB/link lifetime counters and reset-interrupted packet accounting",
+    "Operational stopped-clock timeout/reset-epoch management integration"
+  ],
+  "external_projects_modified": false,
+  "board_programmed_or_reset": true,
+  "selected_synthesis_manifest": "evidence/full-11-rxdiag-v1-learning-real/source_manifest.json",
+  "hardware_plan": "HARDWARE_TEST_PLAN.md",
+  "current_implementation_manifest": "evidence/full-11-rxdiag-v1-learning-real/source_manifest.json",
+  "internal_timing": {
+    "learning": {
+      "WNS_ns": 0.203,
+      "WHS_ns": 0.028
+    },
+    "flood_only": {
+      "WNS_ns": 0.096,
+      "WHS_ns": 0.049
+    }
+  },
+  "current_flood_manifest": "evidence/full-11-rxdiag-v1-flood-real/source_manifest.json",
+  "cdc_review": {
+    "raw_critical_per_mode": 88,
+    "unknown_single_multibit_reset_or_primitive_circuitry": 0,
+    "unreviewed_warning_or_critical_endpoints": 0,
+    "tool_waivers_applied": false,
+    "learning": "evidence/full-11-rxdiag-v1-learning-real/cdc_review.json",
+    "flood": "evidence/full-11-rxdiag-v1-flood-real/cdc_review.json",
+    "physical_bounds": "PASS_BOTH_MODES",
+    "board_signoff": false
+  },
+  "current_resource_budget": "evidence/selected-rxdiag-resource-budget.json",
+  "cdc_test_results": "evidence/cdc-test-results.json",
+  "fixture_plan": "VLAN_FIXTURE.md",
+  "current_revision_tests": "evidence/rxdiag-test-results.json",
+  "current_revision_qualification": "evidence/rxdiag-qualification.json",
+  "development_source_status": "FDB_V1_P2_BOTH_MODES_AND_PLRU_BURST_RESET_PASS_P11_TESTS_AND_SYNTH_RUNNING",
+  "implementation_measurement_scope": "RXDIAG-v1 frozen baseline both modes PASS; current FDB integration is not covered by those measurements",
+  "development_revision_qualification": "evidence/rxdiag-qualification.json",
+  "historical_rxer_revision": {
+    "qualification": "evidence/rxer-qualification.json",
+    "tests": "evidence/rxer-test-results.json"
+  },
+  "current_checkpoint": {
+    "date": "2026-10-21",
+    "product_acceptance": "NOT_PASSED",
+    "full_11_learning": "evidence/macreset-v2-learning-qualification.json",
+    "full_11_flood": "evidence/macreset-v2-flood-qualification.json",
+    "retained_hardware_image": "panel3-switch-v3-w8 SRAM",
+    "hardware_counter_results": "evidence/panel3-v3-counter-qualification.json",
+    "hardware_bursts": "evidence/panel3-v3-burst-qualification.json",
+    "hardware_full_duplex": "evidence/pktgen-duplex-summary.json",
+    "scope": "3 physical panel ports only, CPU disabled in board test; old RXDIAG fields below remain historical frozen baseline",
+    "pending": [
+      "Long-duration/reproducibility qualification; retain earlier one-overflow FAIL",
+      "Minimum-frame full-rate generator/receiver capability on EKF",
+      "congestion and link/reset recovery",
+      "8 DIOT physical links",
+      "SoC coimplementation",
+      "remaining production acceptance gates"
+    ],
+    "hardware_three_stream": "evidence/panel-ring-hardware-summary.json"
+  },
+  "historical_baseline_notice": "Existing RXDIAG-v1 resource/CDC pointers are frozen historical records. Use current_checkpoint for current development qualification.",
+  "resource_policy_user_update": {
+    "date": "2026-10-21",
+    "target_percent": 50,
+    "slight_excess_authorized": true,
+    "numeric_new_ceiling": "UNSPECIFIED",
+    "requirements": "Report measured excess and remaining capacity for RISC-V; preserve original50percent comparisons"
+  }
+}

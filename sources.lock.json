@@ -1,0 +1,86 @@
+[
+  {
+    "name": "ethernet-switch",
+    "url": "https://github.com/corundum/ethernet-switch",
+    "commit": "d65ca03863cd1343b4636b9b6ee2d027c376f453",
+    "date": "2023-06-13T03:31:16+02:00"
+  },
+  {
+    "name": "kasli-diot-hardware",
+    "url": "https://github.com/sinara-hw/KASLI-DIOT",
+    "commit": "2609c1268a8b262af480343df3c227239d1474a2",
+    "date": "2024-11-15T10:00:00+01:00"
+  },
+  {
+    "name": "satcat5",
+    "url": "https://github.com/the-aerospace-corporation/satcat5",
+    "commit": "58402dcbe64adc9c30d00c08edc20e3aef314ac6",
+    "date": "2026-03-20T12:11:23-04:00"
+  },
+  {
+    "name": "wr-switch-hdl",
+    "url": "https://gitlab.com/ohwr/project/wr-switch-hdl",
+    "commit": "5d6622353012c477053fbd35740fc4c4f3d0b214",
+    "date": "2026-08-06T19:23:41+02:00"
+  },
+  {
+    "name": "RedSwitch",
+    "url": "https://github.com/TorresA/RedSwitch",
+    "commit": "cd6de523f322be752e97b4a17d2ef47db60837a1",
+    "date": "2025-02-28T20:12:42+00:00"
+  },
+  {
+    "name": "mcjtag-fpga_basic",
+    "url": "https://github.com/mcjtag/fpga_basic",
+    "commit": "c6bc91da599d4c19a2133c48543fa3cba973110c",
+    "date": "2025-05-27T12:16:39+03:00"
+  },
+  {
+    "name": "verilog-axis",
+    "url": "https://github.com/alexforencich/verilog-axis",
+    "commit": "48ff7a7e2ef782cf778d47910cf85835c64b1bce",
+    "date": "2025-02-27T15:50:11-08:00"
+  },
+  {
+    "name": "mcjtag-z7cat",
+    "url": "https://github.com/mcjtag/z7cat",
+    "commit": "ae6ef15a737d5e12924136bff76c8f613c1959f6",
+    "date": "2019-03-20T10:38:58+03:00"
+  },
+  {
+    "name": "liteeth",
+    "url": "https://github.com/enjoy-digital/liteeth",
+    "commit": "2e63477f2d557e9e11c122081c230413728bea58",
+    "date": "2026-10-15T16:11:16+02:00"
+  },
+  {
+    "name": "eth_switch",
+    "url": "https://github.com/mcjtag/eth_switch",
+    "commit": "5c934c323c8673e2cb905e6631407ad7458ce3cc",
+    "date": "2023-10-18T16:05:35+03:00"
+  },
+  {
+    "name": "mcjtag-tcam",
+    "url": "https://github.com/mcjtag/tcam",
+    "commit": "68b4d77eb12728bc5bd6ac1a15fecf4bb75f92e2",
+    "date": "2023-10-09T10:45:42+03:00"
+  },
+  {
+    "name": "diot-backplane",
+    "url": "https://github.com/sinara-hw/DIOT_Backplane.git",
+    "commit": "23f3a08347a8720b953503a78f322ea19402d124",
+    "date": "2025-07-22T12:50:11+02:00"
+  },
+  {
+    "name": "migen",
+    "url": "https://github.com/m-labs/migen",
+    "commit": "e19524c963a8342952840983047557707fbe0b6a",
+    "date": "2026-01-05T12:05:22+08:00"
+  },
+  {
+    "name": "litex",
+    "url": "https://github.com/enjoy-digital/litex",
+    "commit": "c642f5dabba47fa1735d4c24ed08116c9d04322f",
+    "date": "2026-10-17T16:37:03+02:00"
+  }
+]

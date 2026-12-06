@@ -1,0 +1,11 @@
+--- upstream/tcam_core.vhd
++++ adapted/tcam_core.vhd
+@@ -455,7 +455,7 @@
+             prerd_type := TCAM_SEARCH_NONE;     -- Global reset
+         elsif (in_next = '1') then
+             prerd_type := TCAM_SEARCH_USER;     -- Normal query
+-        elsif (cfg_valid = '1') then
++        elsif (match_start = '1') then
+             prerd_type := TCAM_SEARCH_CTRL;     -- Internal control
+         elsif (scan_next = '1') then
+             prerd_type := TCAM_SEARCH_SCAN;     -- Table readback

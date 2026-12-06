@@ -1,0 +1,81 @@
+{
+  "status": "CAD_DERIVED_DIAGNOSTIC_PIN_PLAN_NOT_BOARD_QUALIFIED",
+  "part": "xc7a200tffg1156-3",
+  "pcb_commit": "2609c1268a8b262af480343df3c227239d1474a2",
+  "pcb_sha256": "7a980046f84cfcc6c36155d7f1bb6017a8ffb3b565a7176a82e1d6847c83fc88",
+  "ports": [
+    {
+      "logical_port": 0,
+      "panel": "SFP0",
+      "bank": 113,
+      "lane": 0,
+      "pins": {
+        "txp": "AN17",
+        "txn": "AP17",
+        "rxp": "AJ17",
+        "rxn": "AK17"
+      }
+    },
+    {
+      "logical_port": 1,
+      "panel": "SFP1",
+      "bank": 113,
+      "lane": 1,
+      "pins": {
+        "txp": "AN15",
+        "txn": "AP15",
+        "rxp": "AL16",
+        "rxn": "AM16"
+      }
+    },
+    {
+      "logical_port": 2,
+      "panel": "SFP2",
+      "bank": 113,
+      "lane": 2,
+      "pins": {
+        "txp": "AL14",
+        "txn": "AM14",
+        "rxp": "AJ15",
+        "rxn": "AK15"
+      }
+    }
+  ],
+  "reference": {
+    "p": "AG16",
+    "n": "AH16",
+    "hz": 125000000,
+    "source": "OSC2 Si510",
+    "bank": 113,
+    "input": 1
+  },
+  "uart": {
+    "rx": "U9",
+    "tx": "T10",
+    "iostandard": "LVCMOS25"
+  },
+  "backplane_i2c": {
+    "scl": "AL5",
+    "sda": "AM5",
+    "iostandard": "LVCMOS33",
+    "drive": "OPEN_DRAIN_ONLY",
+    "default": "RELEASED"
+  },
+  "excluded": [
+    "SFP3",
+    "all DIOT GTP in panel-only diagnostic",
+    "DDR",
+    "SPI flash",
+    "channel outputs",
+    "clock configuration writes"
+  ],
+  "startup": "FTDI SFP0..2 enabled and SFP3 disabled; separate retained external state, not autonomous HDL startup",
+  "remaining_gates": [
+    "No deployable top yet",
+    "Confirm FPGA identity before SRAM load",
+    "Clock/reset and UART CDC simulation",
+    "Full constraints and timing for actual top",
+    "PCS AN/forced-link diagnostics and settled error deltas",
+    "FS module host protocol not established from EEPROM alone"
+  ]
+}

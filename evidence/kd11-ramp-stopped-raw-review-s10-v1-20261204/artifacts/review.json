@@ -1,0 +1,60 @@
+{
+  "status": "PASS_INDEPENDENT_RAMP4_DIAGNOSTIC_NIC344064_ANALYZER_GAPS3812_KD09_HOST_RESTORED",
+  "cases": [
+    {
+      "run": 4300,
+      "count_per_source": 4096,
+      "period_cycles": 100000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 2115125,
+      "busy_proof_span_ns": 1461259
+    },
+    {
+      "run": 4301,
+      "count_per_source": 4096,
+      "period_cycles": 50000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 1596060,
+      "busy_proof_span_ns": 1697644
+    },
+    {
+      "run": 4302,
+      "count_per_source": 4096,
+      "period_cycles": 25000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 1376417,
+      "busy_proof_span_ns": 955020
+    },
+    {
+      "run": 4303,
+      "count_per_source": 4096,
+      "period_cycles": 12500,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 1426045,
+      "busy_proof_span_ns": 1298157
+    }
+  ],
+  "data_frames": 344064,
+  "replies": 92,
+  "simultaneous_sources": 7,
+  "high_case_count_per_source": 4096,
+  "highest_full_conservation_period": 25000,
+  "first_analyzer_loss_period": 12500,
+  "analyzer_missing": 3812,
+  "highest_step_period10000_executed": false,
+  "actual_max_throughput_measured": false,
+  "raw_binary_sha256": {
+    "physical-results/native-0/capture.bin": "9866a40979ca227fa127c79673142584a74881997f441e72ee1dc223f2f9d2c9",
+    "physical-results/native-1/capture.bin": "fc22b3f518772c5ae403e020a455017ce6cf94637378aed54dc5a133dc1660a7",
+    "physical-results/native-2/capture.bin": "a9fa882ad9c7afafffce345a56e9f562bc449c1232c39f4fdfbf4ae6ee444765",
+    "physical-results/native-3/capture.bin": "e46590c12d76e117da8c068f16cb3adad2af707b3c78758d620ef8333f757522"
+  },
+  "candidate_sha256": "c2c17f8f1c985d1f4bb54b1fdc13d40f76995eb4d8af4b27c77474f89e9b21f8",
+  "golden_sha256": "cad0cdcde78cb3d90dbe38385e77d5292b7d4d2ef2f65716a334337a687fcb8a",
+  "scope": "First3 steps conserve all endpoints; fourth NIC/source counts and every raw byte pass, internal analyzer7 misses3812 frames. Whole ramp refused and fifth step not run. No cause-order/line-rate/physical fault conclusion",
+  "hardware_commands": false
+}

@@ -1,0 +1,2 @@
+FROM codex-vivado-runtime:ubuntu22.04
+RUN apt-get update && apt-get install -y --no-install-recommends gcc g++ make ghdl iverilog yosys && rm -rf /var/lib/apt/lists/*

@@ -1,0 +1,11 @@
+/reference/
+/tools/
+/build/
+/.venv/
+__pycache__/
+*.pyc
+*.log
+*.jou
+*.dcp
+*.bit
+.Xil/

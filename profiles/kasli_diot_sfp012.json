@@ -1,0 +1,91 @@
+{
+  "status": "REGISTER_TRANSACTION_SEQUENCER_39_SIMULATION_CASES_PASS_PHYSICAL_I2C_NOT_IMPLEMENTED",
+  "target": "Kasli DIOT panel SFP0..2; SFP3 excluded",
+  "evidence_source": "/home/codex-hil/kasli-diot-bringup/sources/artiq/artiq/firmware/libboard_misoc/io_expander.rs",
+  "evidence_sha256": "a7dce0fa7c85a5af1895ea2a96ab191f2e181f6656307984c7c2ddc81f15ea0f",
+  "address_convention": "7-bit; upstream expander address literals are 8-bit write addresses",
+  "management_bus_pins": {
+    "scl": "AP10",
+    "sda": "AP11"
+  },
+  "mux": {
+    "address_7bit": "0x70",
+    "shared_channel_mask": "0x08"
+  },
+  "families": {
+    "MCP23017": {
+      "addresses_7bit": [
+        "0x20",
+        "0x21"
+      ],
+      "direction_registers": [
+        "0x00",
+        "0x01"
+      ],
+      "output_latch_registers": [
+        "0x14",
+        "0x15"
+      ]
+    },
+    "PCA9539": {
+      "addresses_7bit": [
+        "0x74",
+        "0x75"
+      ],
+      "direction_registers": [
+        "0x06",
+        "0x07"
+      ],
+      "output_latch_registers": [
+        "0x02",
+        "0x03"
+      ]
+    }
+  },
+  "ports": [
+    {
+      "sfp": 0,
+      "expander_index": 0,
+      "bank": 0,
+      "bit": 1,
+      "tx_disable": 0
+    },
+    {
+      "sfp": 1,
+      "expander_index": 0,
+      "bank": 1,
+      "bit": 1,
+      "tx_disable": 0
+    },
+    {
+      "sfp": 2,
+      "expander_index": 1,
+      "bank": 0,
+      "bit": 1,
+      "tx_disable": 0
+    },
+    {
+      "sfp": 3,
+      "expander_index": 1,
+      "bank": 1,
+      "bit": 1,
+      "tx_disable": 1
+    }
+  ],
+  "rules": [
+    "Identify populated expander family; do not write MCP register addresses to PCA or vice versa",
+    "Read-modify-write output latches before changing direction; preserve every other bit",
+    "Set TX_DISABLE1 for excluded SFP3; clear only SFP0..2 bits",
+    "Do not initialize third expander or service/backplane/reset controls",
+    "Preserve CLK_SEL and clock buffer enables; no Si5324/Si549/flash/OTP/FTDI EEPROM writes",
+    "Keep forwarding disabled until clocks,GT reset and PCS readiness are confirmed",
+    "Panel bank113 reference is audited direct OSC2 Si510125MHz on AG16/AH16; verify specimen and clock readiness before release"
+  ],
+  "MCP23017_precondition": "BANK0 and GPINTENB bit7 clear; reject register05 bit7 set before any expander write, then verify IOCON0A/0B coherence",
+  "datasheets": [
+    "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20001952C.pdf",
+    "https://www.ti.com/lit/ds/symlink/pca9539.pdf"
+  ],
+  "physical_ftdi_result": "evidence/ftdi-sfp-initialization-2026-10-21.json",
+  "physical_status": "FTDI_DIRECT_ENABLE_AND_EEPROM_READBACK_PASS; FPGA_I2C_EXECUTOR_NOT_IMPLEMENTED"
+}

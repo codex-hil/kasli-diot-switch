@@ -1,0 +1,109 @@
+--- upstream/mac_core.vhd
++++ adapted/mac_core.vhd
+@@ -51,6 +51,7 @@
+     CORE_CLK_HZ     : positive;         -- Core clock frequency (Hz)
+     MIN_FRM_BYTES   : positive;         -- Minimum frame size
+     MAX_FRM_BYTES   : positive;         -- Maximum frame size
++    FLOOD_ONLY      : boolean := false; -- Eliminate FDB hardware
+     MAC_TABLE_EDIT  : boolean;          -- Manual read/write of MAC table?
+     MAC_TABLE_SIZE  : positive;         -- Max cached MAC addresses
+     PRI_TABLE_SIZE  : natural;          -- Max high-priority EtherTypes (0 = disable)
+@@ -69,6 +70,7 @@
+     PTP_MIXED_STEP  : boolean := true;  -- Support PTP format conversion?
+     CACHE_POLICY    : repl_policy := TCAM_REPL_PLRU);
+     port (
++    forward_en      : in std_logic_vector(PORT_COUNT-1 downto 0) := (others=>'1');
+     -- Main input
+     -- PSRC is the input port-index and must be held for the full frame.
+     in_psrc         : in  integer range 0 to PORT_COUNT-1;
+@@ -99,6 +101,8 @@
+     cfg_ack         : out cfgbus_ack;   -- Optional ConfigBus interface
+     port_2step      : out std_logic_vector(PORT_COUNT-1 downto 0);
+     scrub_req       : in  std_logic;    -- Timekeeping strobe (~1 Hz)
++    diag_hit,diag_miss : out std_logic := '0';
++    diag_psrc       : out integer range 0 to PORT_COUNT-1 := 0;
+     error_change    : out std_logic;    -- MAC address changed ports
+     error_other     : out std_logic;    -- Other internal error
+     error_table     : out std_logic;    -- Table integrity check failed
+@@ -146,6 +150,10 @@
+ signal packet_done  : std_logic;
+ 
+ -- MAC-address lookup
++signal enable_mask : port_mask;
++signal enable_valid : std_logic;
++signal mask_write : std_logic;
++signal table_report : cfgbus_word;
+ signal lookup_mask  : port_mask;
+ signal lookup_valid : std_logic;
+ signal tbl_clear    : std_logic := '0';
+@@ -234,7 +242,7 @@
+         port map(
+         cfg_cmd     => cfg_cmd,
+         cfg_ack     => cfg_acks(3),
+-        reg_val     => i2s(MAC_TABLE_SIZE, CFGBUS_WORD_SIZE));
++        reg_val     => table_report);
+     u_frmsize : cfgbus_readonly
+         generic map(
+         DEVADDR     => DEV_ADDR,
+@@ -429,9 +437,9 @@
+ 
+ -- Final "KEEP" flag is the bitwise-AND of all port masks.
+ dly_keep        <= lookup_mask and igmp_mask and ptpf_mask
+-               and vport_mask and vrate_mask;
++               and vport_mask and vrate_mask and enable_mask;
+ out_precommit   <= bool2bit(ALLOW_PRECOMMIT)
+-               and lookup_valid and igmp_valid and epri_valid
++               and enable_valid and lookup_valid and igmp_valid and epri_valid
+                and ptpf_valid and vport_valid and vrate_valid;
+ dly_result      <= frm_result_silent(DROP_MCTRL)    when (lookup_mask = MASK_NONE)
+               else frm_result_error(DROP_PTPERR)    when (ptpf_mask = MASK_NONE)
+@@ -450,6 +458,16 @@
+ packet_done     <= dly_write and bool2bit(dly_nlast > 0);
+ port_2step      <= cfg_stpmask;
+ 
++mask_write <= buf_write and bool2bit(buf_wcount=0);
++table_report <= i2s(MAC_TABLE_SIZE,CFGBUS_WORD_SIZE) when not FLOOD_ONLY else x"00000000";
++
++-- Freeze the administrative/link mask for the whole packet.
++u_enable_fifo : entity work.fifo_smol_sync
++    generic map(IO_WIDTH=>PORT_COUNT)
++    port map(in_data=>forward_en,in_write=>mask_write,
++             out_data=>enable_mask,out_valid=>enable_valid,out_read=>packet_done,
++             clk=>clk,reset_p=>reset_p);
++gen_learning : if not FLOOD_ONLY generate
+ -- MAC-address lookup
+ u_lookup : entity work.mac_lookup
+     generic map(
+@@ -481,12 +499,32 @@
+     read_addr       => tbl_rd_addr,
+     read_psrc       => tbl_rd_psrc,
+     read_found      => open,
++    diag_hit        => diag_hit,
++    diag_miss       => diag_miss,
++    diag_psrc       => diag_psrc,
+     write_addr      => tbl_wr_addr,
+     write_psrc      => tbl_wr_psrc,
+     write_valid     => tbl_wr_valid,
+     write_ready     => tbl_wr_ready,
+     clk             => clk,
+     reset_p         => reset_p);
++
++end generate;
++gen_flood : if FLOOD_ONLY generate
++    signal mask : port_mask;
++begin
++    ports : for n in 0 to PORT_COUNT-1 generate
++        mask(n) <= bool2bit(n /= buf_psrc);
++    end generate;
++    u_mask : entity work.fifo_smol_sync
++        generic map(IO_WIDTH=>PORT_COUNT)
++        port map(in_data=>mask,in_write=>mask_write,
++                 out_data=>lookup_mask,out_valid=>lookup_valid,out_read=>packet_done,
++                 clk=>clk,reset_p=>reset_p);
++    error_change<='0';error_table<='0';
++    diag_hit<='0';diag_miss<='0';diag_psrc<=0;
++    tbl_rd_ready<='0';tbl_rd_addr<=(others=>'0');tbl_rd_psrc<=0;tbl_wr_ready<='0';
++end generate;
+ 
+ -- IGMP snooping (optional)
+ gen_igmp : if (IGMP_TIMEOUT > 0) generate

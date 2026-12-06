@@ -1,0 +1,612 @@
+{
+  "retained": "KD09_4K_TRACE_P0_RX_SPACING_DIAGNOSTIC",
+  "candidate_sha256": "cad0cdcde78cb3d90dbe38385e77d5292b7d4d2ef2f65716a334337a687fcb8a",
+  "physical_ports": 3,
+  "cpu_enabled": false,
+  "uart_version": 9,
+  "trace_port": 0,
+  "hardware_status": "CURRENT_KD09_RESTORED_UART_VALID_ALL3_LINKS_READY",
+  "evidence": "evidence/panel3-kd09-smoke-v1-2026-10-26",
+  "leases_released": true,
+  "trace_history_hardware": "ARCHIVED36ROWS_SESSION18_BEFORE_TEARDOWN; actual final-ready recorded below",
+  "original_20k_loss": "UNRESOLVED_INTERMITTENT; new KD09 control200/200PASS with short source RX intervals, not a loss root-cause fix",
+  "latest_evidence": "evidence/kd09-contention-long-hardware-v1-2026-11-04",
+  "latest_attempt": "evidence/kd11-capacity8-native-load-v1-20261204",
+  "latest_attempt_status": "PASS_INDEPENDENT_CAPACITY8_ZERO_LOSS_8_ANALYZERS_KD09_HOST_RESTORED",
+  "rx_spacing_candidate": "KD09_DEPLOYED_VOLATILE_SRAM; finite smoke/control/expected pressure PASS, no-reset recovery and sustained qualification pending",
+  "rx_spacing_offline_evidence": "evidence/panel3-kd09-rxspacing-v1-2026-10-25",
+  "rx_spacing_guard_synthesis_evidence": "evidence/rx-spacing-logic-synth-v2-2026-10-25",
+  "rx_spacing_cdc_review_evidence": "evidence/panel3-kd09-rxspacing-v1-2026-10-25/cdc_reset_review.json",
+  "rx_spacing_host_capture_evidence": "evidence/kd09-host-capture-v1-2026-10-26/result.json",
+  "rx_spacing_bitgen_evidence": "evidence/panel3-kd09-bitstream-v1-2026-10-26/result.json",
+  "rx_spacing_smoke_evidence": "evidence/panel3-kd09-smoke-v1-2026-10-26/audit.json",
+  "previous_kd08": {
+    "retained": "KD08_4K_TRACE_P0_DIAGNOSTIC",
+    "bit_sha256": "6dab60b96b596ded105d53d27d06d7b0429e69ef93354c4c78b5751bfb1d273e",
+    "smoke": "evidence/panel3-kd08-smoke-v2-2026-10-25",
+    "first_reject": "evidence/kd08-first-reject-v1-2026-10-25",
+    "controls": "evidence/kd08-control-series-v1-2026-10-25"
+  },
+  "rx_spacing_control_evidence": "evidence/kd09-control-hardware-v1-2026-10-26/rx-interval-analysis.json",
+  "rx_spacing_pressure_evidence": "evidence/kd09-pressure-hardware-v1-2026-10-26/audit.json",
+  "expected_sticky_state": {
+    "tx_overflow": [
+      984260,
+      0,
+      0,
+      0
+    ],
+    "tx_first_fault_raw": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trace_valid": false,
+    "trace_error": 5,
+    "source": "evidence/kd09-contention-long-hardware-v1-2026-11-04/results/final-ready-window0.json"
+  },
+  "recovery_status": "PASS_TWO_FRAME_ATTACHED_RECOVERY_BEFORE_ACK; finite only, independent raw replay PASS",
+  "sustained_status": "Prior5s100000/100000trafficPASS butfrozenwholeFAILunchanged; V2fixture nowseparatelyphysicallyvalidated",
+  "background_diagnostic": "ONEidleAF_XDPlifecycle:17hostoutgoingIPv4/IPv6framesafterdetach+8broadcastcopies; prior22notretrospectivelyattributed;loadFAILunchanged",
+  "quiesce_status": "ONEV2pretestcatalog20squiet+configurationrestorePASS/rawreplay; allprofilebytes/managementunchanged, exactruntimeNOTclaimed",
+  "high_rate_trial": {
+    "count": 100000,
+    "requested_pps": 80000,
+    "kernel_offered_ns": 1250368000,
+    "rx_delta": [
+      0,
+      0,
+      100000
+    ],
+    "tx_overflow_delta": [
+      0,
+      0,
+      0
+    ],
+    "unattributed_ingress": 0,
+    "whole_trial": "PASS_V2_CONFIGURATION_RESTORED",
+    "measured_wire_rate": false,
+    "scope": "One finite 1.25s single-source trial; not full11/CPU/duplex or sustained line-rate signoff"
+  },
+  "latest_final_ready": "evidence/kd11-capacity8-native-load-v1-20261204/physical-results/restore-ready.json",
+  "latest_final_decoded": {
+    "version": 9,
+    "sequence": 5,
+    "link_mask": 7,
+    "valid": true,
+    "error": 0,
+    "banks": [
+      {
+        "port": 0,
+        "generation": 6,
+        "counters": {
+          "checked_eof": 0,
+          "phy_error_cause": 0,
+          "crc_error_cause": 0,
+          "final_revert": 0,
+          "fifo_overflow": 0,
+          "reject_data_only": 0,
+          "reject_metadata_only": 0,
+          "reject_both": 0
+        },
+        "first_fault_raw": 0,
+        "first_fault": null
+      },
+      {
+        "port": 1,
+        "generation": 6,
+        "counters": {
+          "checked_eof": 0,
+          "phy_error_cause": 0,
+          "crc_error_cause": 0,
+          "final_revert": 0,
+          "fifo_overflow": 0,
+          "reject_data_only": 0,
+          "reject_metadata_only": 0,
+          "reject_both": 0
+        },
+        "first_fault_raw": 0,
+        "first_fault": null
+      },
+      {
+        "port": 2,
+        "generation": 6,
+        "counters": {
+          "checked_eof": 0,
+          "phy_error_cause": 0,
+          "crc_error_cause": 0,
+          "final_revert": 0,
+          "fifo_overflow": 0,
+          "reject_data_only": 0,
+          "reject_metadata_only": 0,
+          "reject_both": 0
+        },
+        "first_fault_raw": 0,
+        "first_fault": null
+      }
+    ],
+    "error_source": 0,
+    "tx_generation": 6,
+    "tx_overflow": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tx_reject_counters": [
+      {
+        "data_only": 0,
+        "metadata_only": 0,
+        "both": 0
+      },
+      {
+        "data_only": 0,
+        "metadata_only": 0,
+        "both": 0
+      },
+      {
+        "data_only": 0,
+        "metadata_only": 0,
+        "both": 0
+      },
+      {
+        "data_only": 0,
+        "metadata_only": 0,
+        "both": 0
+      }
+    ],
+    "tx_first_fault_raw": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tx_first_fault": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "tx_progress": [
+      {
+        "port": 0,
+        "generation": 6,
+        "counters": {
+          "sampled_cycles": 750000052,
+          "accepted_byte_cycles": 0,
+          "blocked_valid_cycles": 0,
+          "blocked_episodes": 0,
+          "longest_blocked_run": 0,
+          "link_down_edges": 0,
+          "reset_rise_edges": 0,
+          "inactive_cycles": 399413296
+        }
+      },
+      {
+        "port": 1,
+        "generation": 6,
+        "counters": {
+          "sampled_cycles": 750000220,
+          "accepted_byte_cycles": 0,
+          "blocked_valid_cycles": 0,
+          "blocked_episodes": 0,
+          "longest_blocked_run": 0,
+          "link_down_edges": 0,
+          "reset_rise_edges": 0,
+          "inactive_cycles": 395831606
+        }
+      },
+      {
+        "port": 2,
+        "generation": 6,
+        "counters": {
+          "sampled_cycles": 750000388,
+          "accepted_byte_cycles": 0,
+          "blocked_valid_cycles": 0,
+          "blocked_episodes": 0,
+          "longest_blocked_run": 0,
+          "link_down_edges": 0,
+          "reset_rise_edges": 0,
+          "inactive_cycles": 415143451
+        }
+      }
+    ],
+    "trace": {
+      "port": 0,
+      "valid": false,
+      "error": 5,
+      "first": 0,
+      "used": 0,
+      "total": 0,
+      "next_index": 0,
+      "rows": null
+    },
+    "rx_spacing": [
+      {
+        "port": 0,
+        "valid": true,
+        "error": 0,
+        "generation": 6,
+        "values": {
+          "raw_eofs": 0,
+          "matching_eofs": 0,
+          "pairs": 0,
+          "below_2000": 0,
+          "below_3125": 0,
+          "below_5000": 0,
+          "below_6250": 0,
+          "error_frames": 0,
+          "invalidations": 1,
+          "minimum_interval": 18446744073709551615,
+          "timer_expiries": 0,
+          "flags": 0
+        }
+      },
+      {
+        "port": 1,
+        "valid": true,
+        "error": 0,
+        "generation": 6,
+        "values": {
+          "raw_eofs": 0,
+          "matching_eofs": 0,
+          "pairs": 0,
+          "below_2000": 0,
+          "below_3125": 0,
+          "below_5000": 0,
+          "below_6250": 0,
+          "error_frames": 0,
+          "invalidations": 1,
+          "minimum_interval": 18446744073709551615,
+          "timer_expiries": 0,
+          "flags": 0
+        }
+      },
+      {
+        "port": 2,
+        "valid": true,
+        "error": 0,
+        "generation": 6,
+        "values": {
+          "raw_eofs": 0,
+          "matching_eofs": 0,
+          "pairs": 0,
+          "below_2000": 0,
+          "below_3125": 0,
+          "below_5000": 0,
+          "below_6250": 0,
+          "error_frames": 0,
+          "invalidations": 1,
+          "minimum_interval": 18446744073709551615,
+          "timer_expiries": 0,
+          "flags": 0
+        }
+      }
+    ]
+  },
+  "long_trial": {
+    "count": 800000,
+    "requested_pps": 80000,
+    "kernel_offered_ns": 10000261000,
+    "rx_delta": [
+      0,
+      0,
+      800000
+    ],
+    "tx_overflow_delta": [
+      0,
+      0,
+      0
+    ],
+    "unattributed_ingress": 0,
+    "whole_trial": "PASS_V2_CONFIGURATION_RESTORED",
+    "measured_wire_rate": false,
+    "scope": "One finite10s single-source run; not full11/CPU/duplex signoff"
+  },
+  "cycle_trial": {
+    "status": "FAIL_BEFORE_CYCLE_GENERATOR_LINK_NOT_READY",
+    "raw_baseline_link_masks": [
+      7,
+      0,
+      0
+    ],
+    "configuration_restored": true,
+    "leases_released": true,
+    "root_cause": "UNKNOWN_OFFLINE_ANALYSIS_REQUIRED",
+    "automatic_hardware_retry": false
+  },
+  "cycle_settling_trial": {
+    "status": "FAIL_AFTER_FIRST_ACK",
+    "generated_frames": 2400000,
+    "rx_delta": [
+      800000,
+      800000,
+      800000
+    ],
+    "tx_overflow_delta": [
+      0,
+      0,
+      0
+    ],
+    "receiver_sequence_verification": "INCOMPLETE_NO_LOSSLESS_PASS",
+    "configuration_restored": true,
+    "leases_released": true,
+    "automatic_hardware_retry": false
+  },
+  "cyclic_qualification": {
+    "status": "PASS_REPLAYED_CYCLE2400000_SETTLING_ACK_PHASE_V3_CONFIGURATION_RESTORED",
+    "unique": 2400000,
+    "frames_per_source": 800000,
+    "size_without_fcs": 1514,
+    "requested_pps_per_source": 80000,
+    "kernel_elapsed_ns": {
+      "enp23s0": 10000224000,
+      "enp21s0": 10000057000,
+      "enp25s0": 10000263000
+    },
+    "rx_delta": [
+      800000,
+      800000,
+      800000
+    ],
+    "tx_overflow_delta": [
+      0,
+      0,
+      0
+    ],
+    "unattributed_ingress": 0,
+    "source_proofs": 3,
+    "calibration_frames": 3000,
+    "proof_frames": 3000,
+    "preload_settling": {
+      "status": "PASS_ARCHIVED_BOUNDED_PRELOAD_SETTLING",
+      "attempts": 2,
+      "failed_link_windows": 1,
+      "scope": "Pre-load observations retained; final traffic window still requires zero NEW link/reset/inactive"
+    },
+    "ack_phase": {
+      "status": "PASS_ARCHIVED_ACK_PHASE_PENDING_OWNERS_AND_EXPECTED_DETACH",
+      "ack_count": 3
+    },
+    "configuration_restored": true,
+    "leases_released": true,
+    "measured_wire_pacing": false,
+    "scope": "ONE10s three-portcyclic1514B run/CPUdisabled; full11/CPU/smallframe/wirelatency notqualified"
+  },
+  "short_frame_qualification": {
+    "status": "PASS_REPLAYED_SHORT60_V2_CONFIGURATION_RESTORED",
+    "count": 100000,
+    "size_without_fcs": 60,
+    "requested_pps": 80000,
+    "kernel_offered_ns": 1250059000,
+    "rx_delta": [
+      0,
+      0,
+      100000
+    ],
+    "tx_overflow_delta": [
+      0,
+      0,
+      0
+    ],
+    "unattributed_ingress": 0,
+    "configuration_restored": true,
+    "leases_released": true,
+    "scope": "Onefinite1.25ssingle-source60B80kpps run; notminframewire-rate/multiportshortframequalification"
+  },
+  "medium_frame_qualification": {
+    "status": "PASS_REPLAYED_MEDIUM512_V2_CONFIGURATION_RESTORED",
+    "count": 100000,
+    "size_without_fcs": 512,
+    "native_bytes": 51200000,
+    "requested_pps": 80000,
+    "kernel_offered_ns": 1250056000,
+    "rx_delta": [
+      0,
+      0,
+      100000
+    ],
+    "tx_overflow_delta": [
+      0,
+      0,
+      0
+    ],
+    "unattributed_ingress": 0,
+    "configuration_restored": true,
+    "leases_released": true,
+    "scope": "Onefinite1.25ssingle512B80kppsrun;not512Bwire-rate/cyclic/longdurationqualification"
+  },
+  "contention_attempt_v1": {
+    "status": "PRESERVED_PHYSICAL_FAIL_GENERATOR_PARSER_CARDINALITY",
+    "evidence": "evidence/kd09-contention-hardware-v1-2026-10-31",
+    "configuration_restored": true,
+    "leases_released": true,
+    "fpga_programmed": false,
+    "reset": false,
+    "scope": "Both kernel generators sent100k; native sequence/recovery incomplete, no contention qualification"
+  },
+  "contention_qualification_v2": {
+    "status": "PASS_REPLAYED_CONTENTION200000_PARSER_V2_CONFIGURATION_RESTORED",
+    "evidence": "evidence/kd09-contention-hardware-v2-2026-10-31",
+    "offered": 200000,
+    "unique": 101593,
+    "expected_congestion_drops": 98407,
+    "unattributed_ingress": 0,
+    "recovery": "PASS_TWO_BYTE_EXACT60B_PROBES_NO_ADDITIONAL_DROPS",
+    "configuration_restored": true,
+    "leases_released": true,
+    "scope": "ONEfinite2x100k1514B@requested80kpps/source,1.25s kernel overlap; not fairness/long-duration/11port/CPU qualification"
+  },
+  "long_contention_qualification": {
+    "status": "PASS_REPLAYED_LONG_CONTENTION1600000_V2_CONFIGURATION_RESTORED",
+    "evidence": "evidence/kd09-contention-long-hardware-v1-2026-11-04",
+    "offered": 1600000,
+    "unique": 812743,
+    "expected_congestion_drops": 787257,
+    "unattributed_ingress": 0,
+    "observed_overlap_ns": 10000104000,
+    "recovery": "PASS_TWO_BYTE_EXACT60B_PROBES_NO_ADDITIONAL_DROPS",
+    "configuration_restored": true,
+    "leases_released": true,
+    "scope": "ONE10s2x800k1514B80kpps contention/recovery, not multi-minute/hour soak or fairness/full11portCPU qualification"
+  },
+  "historical_retained_before_power_failure": "KD09_4K_TRACE_P0_RX_SPACING_DIAGNOSTIC",
+  "historical_hardware_status_before_power_failure": "PASS_FINITE_SMOKE_CONTROL_AND_EXPECTED_PRESSURE_WITH_COMPLETE_HISTORY",
+  "current_state_note": "CAPACITY8 independently verified:8cases/688128NICcopies184replies/all8analyzers/7sourcesx4096atperiod16000, configured461.686..506.544Mbps. Zero missing/invalid/duplicates/reorder/kerneldrops. MandatoryKD09/all3links andhostconfiguration restored, ownleasesreleased. Candidate notretained; no sustained maximum-rate, latency, flash or standalone coldboot qualification.",
+  "current_state_recorded": "2026-12-04",
+  "current_kd11_candidate": "BUFFER16_QUALIFIED_FINITE_SOAK17_AND_CAPACITY8_ZERO_LOSS_MAIN241_INPUTS_ADOPTED",
+  "current_qualification": "evidence/kd11-current-qualification-20261120.json",
+  "kd11_physical_review": "evidence/kd11-quiesced-physical-v1-20261202/physical-review.json",
+  "kd11_host_configuration_review": "evidence/kd11-concurrent-physical-v1-20261202/outcome.json",
+  "kd11_extended_review": "evidence/kd11-extended-physical-v1-20261202/physical-review.json",
+  "kd11_concurrent_review": "evidence/kd11-concurrent-physical-v1-20261202/physical-review.json",
+  "native_idle_review": "evidence/kd11-native-capture-idle-v1-20261204/independent-review.json",
+  "native_load_review": "evidence/kd11-native-load-v1-20261204/stopped-review.json",
+  "offline_buffer16_candidate": {
+    "native_fullfabric_review": "evidence/kd11-egress-fabric-v2-20261204/review.json",
+    "synthesis_pipeline": "evidence/kd11-egress-buffer16-candidate-v1-20261204/pipeline.json",
+    "hardware_admitted": false
+  },
+  "previous_native_higher_load_attempt": {
+    "evidence": "evidence/kd11-native-load-v1-20261204",
+    "status": "STOPPED_HIGHER_LOAD_LOSS_33_PER_NIC_180_ANALYZER_ZERO_KERNEL_DROPS_KD09_HOST_RESTORED"
+  },
+  "kd11_buffer16_physical": {
+    "status": "PASS_FINITE_KNOWN_THEN10X_OFFERED_FREQUENCY",
+    "candidate_sha256": "c2c17f8f1c985d1f4bb54b1fdc13d40f76995eb4d8af4b27c77474f89e9b21f8",
+    "data_frames_across_three_NICs": 91392,
+    "reply_frames": 46,
+    "simultaneous_sources": 7,
+    "high_case_frames_per_source": 4096,
+    "missing": 0,
+    "invalid": 0,
+    "duplicates": 0,
+    "reordered": 0,
+    "kernel_drops": 0,
+    "restored_kd09": true,
+    "host_configuration_restored": true,
+    "exact_runtime_restored": false,
+    "evidence": "evidence/kd11-buffer16-native-load-v1-20261204/physical-review.json",
+    "retained_candidate": false,
+    "limitations": [
+      "finite trial only",
+      "no line-rate or soak qualification",
+      "no standalone cold-boot qualification"
+    ]
+  },
+  "historical_active_fields_before_buffer16_reconciliation_20261204": {
+    "current_state_note": "Approved7maskedexpanderstartupwrites restored3links after powerloss. KD11 hardwarestartup15sPASS; finitefirstlane9data/3reply exact, analyzer3good0bad7foreign. Full8lane trial stopped, KD09 restored and readinessPASS. No FPGA/Si/NIC/power changes after restoration. Hostquiesce planning only; all own trial leases released.",
+    "current_state_recorded": "2026-12-02",
+    "current_kd11_candidate": "OFFLINE_ROUTED_TIMING_SKEW_PASS_CDC_QUALIFICATION_PENDING"
+  },
+  "kd11_soak17": {
+    "status": "PASS_INDEPENDENT_SOAK17_4134144DATA391REPLIES_KD09_HOST_RESTORED",
+    "cases": 17,
+    "data_frames": 4134144,
+    "replies": 391,
+    "capture_seconds": 326,
+    "rotating_windows": 16,
+    "seconds_per_rotating_window": 20,
+    "analyzer_endpoints": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "analyzer_rotations_per_endpoint": 2,
+    "restored_kd09": true,
+    "host_configuration_restored": true,
+    "leases_released": true,
+    "evidence": "evidence/kd11-soak-native-load-v1-20261204",
+    "continuous_line_rate_claim": false,
+    "cold_boot_qualified": false,
+    "independent_review": "evidence/kd11-soak-raw-review-s10-v1-20261204/artifacts/review.json",
+    "independent_review_sha256": "dd454a5c1dc6cdcbbccbfdd5abbc3f02bfa76de2c39f354598fde7438a3ae605",
+    "independent_review_job": "20261204T173552Z-471ae09f"
+  },
+  "ramp5": {
+    "status": "STOPPED_INTERNAL_ANALYZER7_GAPS_AT_PERIOD12500_RESTORED",
+    "cases_executed": 4,
+    "full_conservation_runs": [
+      4300,
+      4301,
+      4302
+    ],
+    "nic_complete_runs": [
+      4300,
+      4301,
+      4302,
+      4303
+    ],
+    "analyzer_missing_run4303": 3812,
+    "period10000_executed": false,
+    "independent_stopped_review": "evidence/kd11-ramp-stopped-raw-review-s10-v1-20261204",
+    "independent_job": "20261204T190842Z-ebe135b9",
+    "restored_kd09": true,
+    "host_configuration_restored": true,
+    "leases_released": true,
+    "whole_ramp_passed": false,
+    "independent_raw_review_complete": true,
+    "independent_raw_review_sha256": "a0202f8c662f860e44eb7ce1badae64867922d71cc28e456685031d2197d1b05"
+  },
+  "kd11_capacity8": {
+    "status": "PASS_INDEPENDENT_CAPACITY8_FINITE_HARDWARE_QUALIFICATION",
+    "cases": 8,
+    "nic_data_frames": 688128,
+    "unique_source_frames": 229376,
+    "control_replies": 184,
+    "capture_seconds": 64,
+    "period_cycles": 16000,
+    "max_configured_wire_Mbps": 506.54428626928626,
+    "all_analyzers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "simultaneous_sources": 7,
+    "restored_kd09": true,
+    "host_configuration_restored": true,
+    "leases_released": true,
+    "independent_review_job": "20261204T210304Z-2ae4a808",
+    "evidence": "evidence/kd11-capacity8-native-load-v1-20261204",
+    "candidate_sha256": "c2c17f8f1c985d1f4bb54b1fdc13d40f76995eb4d8af4b27c77474f89e9b21f8",
+    "nic_l2_bytes": 1041825792,
+    "capture_seconds_including_drain_tails": 64,
+    "analyzers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "source_count_per_case": 4096,
+    "generator_period_cycles": 16000,
+    "min_configured_wire_Mbps": 461.68595293595297,
+    "missing": 0,
+    "invalid": 0,
+    "duplicates": 0,
+    "reordered": 0,
+    "kernel_drops": 0,
+    "exact_transient_runtime_restored": false,
+    "candidate_retained": false,
+    "independent_review": "evidence/kd11-capacity8-raw-review-s10-v1-20261204/artifacts/review.json",
+    "independent_review_sha256": "4cfbb7d5ce56cac1007420b89dcac341c70e53c4ad2aa04edc359c88603544f2",
+    "independent_S10_job": "20261204T210304Z-2ae4a808",
+    "scope": "Finite verified prototype operating point; configured source rates, not measured maximum throughput. No uninterrupted line-rate/latency/physical4096phase/root-cause/coldboot/flash qualification.",
+    "next_reporting": "Reconcile handoff and optionally add this newly validated operating point to versioned LinkedIn materials without overwriting original session evidence",
+    "independent_raw_review_complete": true
+  }
+}

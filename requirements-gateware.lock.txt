@@ -1,0 +1,13 @@
+certifi==2026.7.22
+charset-normalizer==3.5.2
+colorama==0.4.6
+idna==3.20
+-e git+https://github.com/enjoy-digital/liteeth@2e63477f2d557e9e11c122081c230413728bea58#egg=liteeth
+liteiclink==2025.4
+-e git+https://github.com/enjoy-digital/litex@c642f5dabba47fa1735d4c24ed08116c9d04322f#egg=litex
+-e git+https://github.com/m-labs/migen@e19524c963a8342952840983047557707fbe0b6a#egg=migen
+packaging==26.3
+pyserial==3.5
+PyYAML==6.0.3
+requests==2.34.2
+urllib3==2.8.0

@@ -1,0 +1,102 @@
+--- upstream/switch_port_rx.vhd
++++ adapted/switch_port_rx.vhd
+@@ -36,6 +36,7 @@
+     SUPPORT_PAUSE   : boolean;      -- Support or ignore 802.3x PAUSE frames?
+     SUPPORT_PTP     : boolean;      -- Support precise frame timestamps?
+     SUPPORT_VLAN    : boolean;      -- Support or ignore 802.1q VLAN tags?
++    ALLOW_MCTRL     : boolean := false; -- Flood mode accepts valid MAC control
+     ALLOW_JUMBO     : boolean;      -- Allow jumbo frames? (Size up to 9038 bytes)
+     ALLOW_RUNT      : boolean;      -- Allow runt frames? (Size < 64 bytes)
+     INPUT_BYTES     : positive;     -- Width of input pipeline
+@@ -50,6 +51,7 @@
+     rx_last         : in  std_logic := '0'; -- Ignored if INPUT_BYTES > 1
+     rx_write        : in  std_logic;
+     rx_macerr       : in  std_logic;
++    rx_abort        : in  std_logic := '0'; -- Frame integrity, not diagnostic-only
+     rx_rate         : in  port_rate_t;
+     rx_tsof         : in  tstamp_t;
+     rx_tfreq        : in  tfreq_t;
+@@ -67,6 +69,7 @@
+     pause_tx        : out std_logic;
+ 
+     -- Error strobes, referenced to core_clk.
++    diag_events     : out std_logic_vector(4 downto 0) := (others=>'0'); -- RX clock
+     err_badfrm      : out std_logic;
+     err_rxmac       : out std_logic;
+     err_overflow    : out std_logic;
+@@ -79,7 +82,9 @@
+ 
+     -- System interface.
+     core_clk        : in  std_logic;    -- Core datapath clock
+-    core_reset_p    : in  std_logic);   -- Core sync reset
++    core_reset_p    : in  std_logic;
++    diag_reject_cause : out std_logic_vector(2 downto 0) := (others=>'0');
++    diag_first_fault : out std_logic_vector(63 downto 0) := (others=>'0'));   -- Core sync reset
+ end switch_port_rx;
+ 
+ architecture switch_port_rx of switch_port_rx is
+@@ -112,6 +117,7 @@
+ signal chk_nlast    : last_t;
+ signal chk_write    : std_logic;
+ signal chk_result   : frm_result_t;
++signal diag_valid_i,diag_phy_i,diag_crc_i : std_logic;
+ 
+ -- VLAN tag parsing
+ signal vlan_data    : data_t;
+@@ -129,6 +135,7 @@
+ -- Output FIFO and metadata format conversion.
+ signal rx_meta      : switch_meta_t := SWITCH_META_NULL;
+ signal rx_overflow  : std_logic;
++signal reject_cause : std_logic_vector(2 downto 0);
+ signal log_toggle   : std_logic;
+ signal mvec_in      : switch_meta_v := (others => '0');
+ signal mvec_out     : switch_meta_v;
+@@ -170,6 +177,7 @@
+ u_frmchk : entity work.eth_frame_check
+     generic map(
+     ALLOW_JUMBO => ALLOW_JUMBO,
++    ALLOW_MCTRL => ALLOW_MCTRL,
+     ALLOW_RUNT  => ALLOW_RUNT,
+     IO_BYTES    => INPUT_BYTES,
+     STRIP_FCS   => STRIP_FCS)
+@@ -177,10 +185,14 @@
+     in_data     => rx_data,
+     in_nlast    => rx_nlast_adj,
+     in_write    => rx_write,
++    in_abort    => rx_abort,
+     out_data    => chk_data,
+     out_nlast   => chk_nlast,
+     out_write   => chk_write,
+     out_result  => chk_result,
++    diag_valid  => diag_valid_i,
++    diag_phy    => diag_phy_i,
++    diag_crc    => diag_crc_i,
+     clk         => rx_clk,
+     reset_p     => rx_reset_i);
+ 
+@@ -296,6 +308,16 @@
+ end generate;
+ 
+ -- End-of-frame strobe.
++-- Separate source-domain events; never OR different pipeline stages together.
++-- 0=checked EOF,1=PHY cause,2=CRC cause,3=explicit final revert,4=FIFO overflow.
++-- A CRC+PHY frame increments both causes but only one final revert.
++diag_events(0) <= diag_valid_i and not rx_reset_i;
++diag_events(1) <= diag_valid_i and diag_phy_i and not rx_reset_i;
++diag_events(2) <= diag_valid_i and diag_crc_i and not rx_reset_i;
++diag_events(3) <= ptp_write and ptp_result.revert and not rx_reset_i;
++diag_events(4) <= rx_overflow and not rx_reset_i;
++diag_reject_cause <= reject_cause when rx_reset_i='0' else "000";
++
+ pkt_final <= ptp_write and (ptp_result.commit or ptp_result.revert);
+ pkt_error <= (vlan_write and vlan_result.error) or (ptp_error);
+ 
+@@ -323,6 +345,8 @@
+     in_last_revert  => ptp_result.revert,
+     in_write        => ptp_write,
+     in_overflow     => rx_overflow,
++    in_reject_cause => reject_cause,
++    in_first_fault  => diag_first_fault,
+     in_reset        => rx_reset_i,
+     out_clk         => core_clk,
+     out_pkt_meta    => mvec_out,

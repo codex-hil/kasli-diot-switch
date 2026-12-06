@@ -1,0 +1,29 @@
+--- upstream/tcam_table.vhd
++++ adapted/tcam_table.vhd
+@@ -102,6 +102,7 @@
+ signal cfg_ivec     : tbl_idx_u;
+ signal cfg_wren     : std_logic;
+ signal cfg_ready_i  : std_logic;
++signal cfg_reject_i : std_logic;
+ signal scan_tvec    : tbl_idx_u;
+ 
+ begin
+@@ -131,6 +132,7 @@
+     cfg_plen    => cfg_plen,
+     cfg_valid   => cfg_valid,
+     cfg_ready   => cfg_ready_i,
++    cfg_reject  => cfg_reject_i,
+     scan_index  => scan_index,
+     scan_valid  => scan_valid,
+     scan_ready  => scan_ready,
+@@ -143,7 +145,9 @@
+ -- Lookup table is driven by the TCAM table-index, and updated in sync
+ -- with the TCAM contents for both new and existing/updated entries.
+ cfg_wren    <= cfg_valid and cfg_ready_i;
+-cfg_ivec    <= to_unsigned(cfg_index, TIDX_WIDTH);
++-- A duplicate leaves the CAM key intact, but updates its existing payload.
++cfg_ivec    <= to_unsigned(tcam_tidx, TIDX_WIDTH) when cfg_reject_i='1'
++          else to_unsigned(cfg_index, TIDX_WIDTH);
+ tcam_tvec   <= to_unsigned(tcam_tidx, TIDX_WIDTH);
+ scan_tvec   <= to_unsigned(scan_index, TIDX_WIDTH);
+ 

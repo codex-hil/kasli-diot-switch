@@ -1,0 +1,59 @@
+{
+  "status": "accepted deployment scope; prototype qualification pending",
+  "physical_ports": 11,
+  "cpu_ports": 1,
+  "fpga": "xc7a200tffg1156-3",
+  "physical_mapping": [
+    {
+      "index": 0,
+      "connector": "DIOT1"
+    },
+    {
+      "index": 1,
+      "connector": "DIOT2"
+    },
+    {
+      "index": 2,
+      "connector": "DIOT3"
+    },
+    {
+      "index": 3,
+      "connector": "DIOT4"
+    },
+    {
+      "index": 4,
+      "connector": "DIOT5"
+    },
+    {
+      "index": 5,
+      "connector": "DIOT6"
+    },
+    {
+      "index": 6,
+      "connector": "DIOT7"
+    },
+    {
+      "index": 7,
+      "connector": "DIOT8"
+    },
+    {
+      "index": 8,
+      "connector": "SFP0"
+    },
+    {
+      "index": 9,
+      "connector": "SFP1"
+    },
+    {
+      "index": 10,
+      "connector": "SFP2"
+    }
+  ],
+  "excluded_connectors": [
+    "SFP3"
+  ],
+  "cpu_mask_bit": 11,
+  "all_ports_enabled_mask": "0x00000fff",
+  "physical_only_mask": "0x000007ff",
+  "configuration_source": "User decision on 2026-10-18; descriptive manifest, not automatically consumed by generator"
+}

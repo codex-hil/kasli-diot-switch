@@ -1,0 +1,49 @@
+"""Explicit three-pair calibration/proof collection and cycle adapter wiring.
+No CLI; a separately qualified V2 runner must retain all station/board leases.
+"""
+import hashlib,json,shutil,sys
+from pathlib import Path
+from afxdp_fanin_live import BANKS,source_proof
+from afxdp_sustained_plan import SUSTAINED_PAIRS
+from afxdp_trial_checks import nic_stats
+from afxdp_background_review import generator_check
+from kd09_quiesced_single import QuiescedSingle
+from kd09_quiet_observer import QuietObserver
+from kd09_sustained_contract import NATIVE_SHA
+from kd09_cycle_station_io import StationIO
+from kd09_cycle_backend import Backend
+PINS={'audit.json':'8e940747a6bef40d991f13cc66f6e38ea974acd74b2437fa6bf63ff05cc12357','result_hashes.json':'f1a9cdc78f86f3f8497d2a161380411dde397e0b2361a073529f5d034f6fc317'}
+def prerequisite(directory):
+ p=Path(directory)
+ for n,h in PINS.items():
+  if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h:raise ValueError('Long800k prerequisite changed')
+ for n,h in json.loads((p/'result_hashes.json').read_text()).items():
+  if hashlib.sha256((p/'results'/n).read_bytes()).hexdigest()!=h:raise ValueError('Long800k raw prerequisite changed')
+ a=json.loads((p/'audit.json').read_text())
+ if a['status']!='PASS_REPLAYED_LONG80K_V2_CONFIGURATION_RESTORED' or a['leases_released'] is not True or a['trial']['count']!=800000:raise ValueError('Long800k physical qualification required')
+ return dict(status='PINNED_LONG800K_V2_REVIEWED',pins=PINS)
+class CycleStage(QuiescedSingle):
+ def __init__(self,collector,root,first,*,cancelled=lambda:False):
+  super().__init__(collector,root);self.first=Path(first);self.cancelled=cancelled;prerequisite(first)
+ def run(self):
+  prerequisite(self.first);QuietObserver(self.c).policy();probe=self.root/'afxdp_rx_probe'
+  if hashlib.sha256(probe.read_bytes()).hexdigest()!=NATIVE_SHA:raise ValueError('Pinned native required')
+  stage=self.c.directory/'cycle-stage';stage.mkdir(exist_ok=False);shutil.copy2(self.root/'hashes.txt',stage/'hashes.txt');proofs={}
+  for src,dst in SUSTAINED_PAIRS:
+   if self.cancelled():raise RuntimeError('Cancelled before source calibration')
+   QuietObserver(self.c).policy();path=stage/('rss-'+src+'.json')
+   before=nic_stats(self.tool(['ethtool','-S',dst],5))
+   self.tool([sys.executable,str(self.c.base/'panel_pktgen_calibrate.py'),'--execute','--mode','single','--src',src,'--dst',dst,'--count','1000','--size','60','--pps','1000','--lock-fd','0','--output',str(path)],15)
+   generator_check(json.loads(path.read_text()),src,dst,1000,60,1000)
+   after=nic_stats(self.tool(['ethtool','-S',dst],5));delta={q:after[f'rx_queue_{q}_packets']-before[f'rx_queue_{q}_packets'] for q in range(4)};qs=[q for q,v in delta.items() if v>=1000]
+   if len(qs)!=1 or qs[0] not in (1,2) or any(v<0 for v in delta.values()):raise ValueError('Source queue unavailable; noRSS tuning')
+   proof=stage/('proof-'+src)
+   self.tool([sys.executable,str(self.c.base/'run_afxdp_single.py'),'--fpga-version','9','--execute','--stable-snapshots','--background-review','--queue',str(qs[0]),'--source-fpga-bank',str(BANKS[src]),'--src',src,'--dst',dst,'--count','1000','--size','60','--pps','1000','--probe',str(probe),'--directory',str(proof),'--lock-fd','0'],90)
+   (self.c.directory/'source-proof-command.json').rename(stage/('source-proof-command-'+src+'.json'))
+   if source_proof(proof,src,dst,9)!=qs[0]:raise ValueError('Source proof queue mismatch')
+   proofs[src]=proof
+  QuietObserver(self.c).policy()
+  io=StationIO(self.c,probe,cancelled=self.cancelled)
+  result=Backend(io,probe,stage/'trial',proofs).run()
+  result.update(profile='kd09-cycle-800k-80k-10s',calibration_frames=3000,proof_frames=3000)
+  return result

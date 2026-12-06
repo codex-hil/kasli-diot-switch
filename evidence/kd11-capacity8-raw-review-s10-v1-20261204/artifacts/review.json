@@ -1,0 +1,106 @@
+{
+  "status": "PASS_INDEPENDENT_CAPACITY8_688128DATA184REPLIES_KD09_HOST_RESTORED",
+  "cases": [
+    {
+      "run": 4400,
+      "analyzer": 7,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 2582402,
+      "busy_proof_span_ns": 2319944
+    },
+    {
+      "run": 4401,
+      "analyzer": 6,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 2415970,
+      "busy_proof_span_ns": 1532841
+    },
+    {
+      "run": 4402,
+      "analyzer": 5,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 1266563,
+      "busy_proof_span_ns": 1037385
+    },
+    {
+      "run": 4403,
+      "analyzer": 4,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 1261683,
+      "busy_proof_span_ns": 1048619
+    },
+    {
+      "run": 4404,
+      "analyzer": 3,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 1877037,
+      "busy_proof_span_ns": 1513865
+    },
+    {
+      "run": 4405,
+      "analyzer": 2,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 1618175,
+      "busy_proof_span_ns": 1053129
+    },
+    {
+      "run": 4406,
+      "analyzer": 1,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 2055297,
+      "busy_proof_span_ns": 1593465
+    },
+    {
+      "run": 4407,
+      "analyzer": 0,
+      "count_per_source": 4096,
+      "period_cycles": 16000,
+      "records": 86016,
+      "kernel_drops": 0,
+      "launch_span_ns": 2288237,
+      "busy_proof_span_ns": 1241090
+    }
+  ],
+  "data_frames": 688128,
+  "replies": 184,
+  "simultaneous_sources": 7,
+  "high_case_count_per_source": 4096,
+  "period_cycles": 16000,
+  "analyzer_rotations": 8,
+  "actual_max_throughput_measured": false,
+  "raw_binary_sha256": {
+    "physical-results/native-0/capture.bin": "d281597d945fa2a714668d43d01adb3846155a4569517c423e70f78b2e7dc673",
+    "physical-results/native-1/capture.bin": "7e10999286fa55b5c8e97864890ae4744e70eba4803fa241aca47138d6a0e54a",
+    "physical-results/native-2/capture.bin": "dab3dfeaeb16a6c6611806363d7f26dbad3e293aefa273438f327a6a87ed6dc3",
+    "physical-results/native-3/capture.bin": "5fbba13840fbf755511bd56c029f8a869c19e1a5edef4722d457faf08e4d843b",
+    "physical-results/native-4/capture.bin": "b472b83a51f67aa57ffb2c3cd337fc2a0415cb5fd926be10c774eeae81cc0791",
+    "physical-results/native-5/capture.bin": "e191b0ee247ba03a1e90aeadd197d1b7e33a7d9395386c57b2c71cb01d0d5dd4",
+    "physical-results/native-6/capture.bin": "f900dab4a96868bd60770c7f735851ba1a541c66b5d2678b86ba79169703760d",
+    "physical-results/native-7/capture.bin": "8c677c5722045d5f8ad8a1f1b01e3d6476d33d401cf703cfa59dd9156f7479b2"
+  },
+  "candidate_sha256": "c2c17f8f1c985d1f4bb54b1fdc13d40f76995eb4d8af4b27c77474f89e9b21f8",
+  "golden_sha256": "cad0cdcde78cb3d90dbe38385e77d5292b7d4d2ef2f65716a334337a687fcb8a",
+  "scope": "Eight rotating-analyzer finite windows,16000generatorcycles, all11 necessary flood rate budgets preflighted; byte-exactNIC/FPGA/source/kernel conservation. No wire-FCS, line-rate, continuous soak or physical latency proof",
+  "hardware_commands": false
+}

@@ -1,0 +1,23 @@
+--- upstream/mac_lookup.vhd
++++ adapted/mac_lookup.vhd
+@@ -72,6 +72,8 @@
+     cfg_prmask      : in  std_logic_vector(PORT_COUNT-1 downto 0);
+ 
+     -- Error strobes
++    diag_hit,diag_miss : out std_logic := '0';
++    diag_psrc       : out integer range 0 to PORT_COUNT-1 := 0;
+     error_change    : out std_logic;    -- MAC address changed ports
+     error_table     : out std_logic;    -- Table integrity check failed
+ 
+@@ -397,6 +399,11 @@
+     end block;
+ end generate;
+ 
++-- Independent per-query events, synchronous to clk; exclude special/control MACs.
++diag_hit <= find_dst_rdy and find_dst_ok and not find_dst_all and not find_dst_drp and not reset_p;
++diag_miss <= find_dst_rdy and not find_dst_ok and not find_dst_all and not find_dst_drp and not reset_p;
++diag_psrc <= u2i(to_01_vec(find_psrc));
++
+ -- Set the destination mask based on search results:
+ --  * Never loop any packet back to its origin.
+ --  * Switch control -> Drop

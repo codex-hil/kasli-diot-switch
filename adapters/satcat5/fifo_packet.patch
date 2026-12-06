@@ -1,0 +1,104 @@
+--- upstream/fifo_packet.vhd
++++ adapted/fifo_packet.vhd
+@@ -100,7 +100,10 @@
+     out_pause       : in  std_logic := '0'; -- Optional: Don't start next packet
+ 
+     -- Global asynchronous reset.
+-    reset_p         : in  std_logic);
++    reset_p         : in  std_logic;
++    -- Optional RX-clock diagnostic; appended for positional-map compatibility.
++    in_reject_cause : out std_logic_vector(2 downto 0) := (others => '0'); -- data-only, metadata-only, both
++    in_first_fault : out std_logic_vector(63 downto 0) := (others => '0')); -- Optional RX-clock snapshot
+ end fifo_packet;
+ 
+ architecture fifo_packet of fifo_packet is
+@@ -247,7 +250,8 @@
+             -- Watchdog triggers when countdown reaches zero.
+             wdog_reset <= bool2bit(wdog_count = 0);
+             -- Reset whenever a packet is read or the buffer is empty.
+-            if (reset_i = '1' or out_pkt_rd = '1' or out_valid_i = '0') then
++            -- Watchdog runs on out_clk: use its local reset, not input-domain reset_i.
++            if (reset_o = '1' or out_pkt_rd = '1' or out_valid_i = '0') then
+                 wdog_count := FLUSH_TIMEOUT;    -- Reset to max value.
+             elsif (wdog_count > 0) then
+                 wdog_count := wdog_count - 1;   -- Countdown to zero.
+@@ -366,6 +370,54 @@
+ wr_next_word <= in_last_commit or in_last_revert
+     or bool2bit(in_wcount = INPUT_WMAX);
+ 
++-- Passive first-fault diagnostic. Never feeds the FIFO control/data logic.
++-- Counts saturate at65535; bit54 reports saturation. Bits63/55/52/51/50/49/48:
++-- published-valid / first-at-commit / precommit / metadata-ready / sticky /
++-- headroom-failed / size-failed. Words47:32/31:16/15:0: allocating/pending/free.
++p_first_fault : process(in_clk)
++    variable pending_seen : boolean := false;
++    variable captured : boolean := false;
++    variable pending_fault : std_logic_vector(63 downto 0) := (others=>'0');
++begin
++    if rising_edge(in_clk) then
++        if reset_i='1' then
++            pending_seen := false;
++            captured := false;
++            pending_fault := (others=>'0');
++            in_first_fault <= (others=>'0');
++        elsif captured then
++            -- One source-clock delay aligns this held word with live event
++            -- counters, which consume the registered overflow/cause strobes.
++            in_first_fault <= pending_fault;
++        elsif in_write='1' and wr_next_word='1' then
++            if wr_safe_dat='0' and not pending_seen then
++                pending_fault := (others=>'0');
++                pending_fault(15 downto 0) := std_logic_vector(to_unsigned(int_min(free_words,65535),16));
++                pending_fault(31 downto 16) := std_logic_vector(to_unsigned(int_min(new_words,65535),16));
++                pending_fault(47 downto 32) := std_logic_vector(to_unsigned(int_min(wr_words,65535),16));
++                pending_fault(48) := bool2bit(new_words>MAX_PKT_WORDS);
++                pending_fault(49) := bool2bit(wr_preflag='0' and new_words+wr_words>free_words);
++                pending_fault(50) := wr_preover;
++                pending_fault(51) := wr_safe_pkt;
++                pending_fault(52) := wr_preflag;
++                pending_fault(54) := bool2bit(free_words>65535 or new_words>65535 or wr_words>65535);
++                pending_fault(55) := in_last_commit;
++                pending_seen := true;
++            end if;
++            if in_last_commit='1' or in_last_revert='1' then
++                -- Publish only a valid rejected commit; CRC/reverts discard
++                -- provisional state, even if they briefly ran out of credits.
++                if in_last_commit='1' and wr_preflag='0' and wr_safe_dat='0' and not captured then
++                    pending_fault(63) := '1';
++                    captured := true;
++                end if;
++                pending_seen := false;
++                if not captured then pending_fault := (others=>'0');end if;
++            end if;
++        end if;
++    end if;
++end process;
++
+ -- Decide whether it is safe to write each input word, and when to revert.
+ p_input : process(in_clk)
+ begin
+@@ -375,6 +427,7 @@
+         wr_commit   <= '0';
+         wr_revert   <= '0';
+         wr_ovrflow  <= '0';
++        in_reject_cause <= (others => '0');
+         wr_words    <= 0;
+ 
+         -- Sanity-check on unexpected packet-FIFO overflow.
+@@ -429,6 +482,16 @@
+                 -- Frame rejected, fire the revert and/or overflow strobes.
+                 wr_revert   <= '1';
+                 wr_ovrflow  <= in_last_commit;
++                -- Observation only: same edge/decision as the overflow strobe.
++                if in_last_commit = '1' then
++                    if wr_safe_dat = '0' and wr_safe_pkt = '0' then
++                        in_reject_cause <= "100";
++                    elsif wr_safe_dat = '0' then
++                        in_reject_cause <= "001";
++                    else
++                        in_reject_cause <= "010";
++                    end if;
++                end if;
+             elsif (wr_precommit = '1') then
+                 -- Commit strobe as we enter precommit mode.
+                 wr_commit   <= '1';

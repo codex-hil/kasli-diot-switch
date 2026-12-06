@@ -1,0 +1,77 @@
+--- upstream/fifo_smol_async.vhd
++++ adapted/fifo_smol_async.vhd
+@@ -60,13 +60,13 @@
+ -- All addresses are N-bit Gray-codes, so that delay differences in
+ -- asynchronous sampling never result in an error.
+ -- (i.e., Might get the "early" or "late" version but both are valid.)
+-constant DEPTH : positive := 2**DEPTH_LOG2;
+-subtype addr_t is unsigned(DEPTH_LOG2-1 downto 0);
++constant DEPTH : positive := 2**(DEPTH_LOG2+1); -- Pointer states; RAM still has 2**DEPTH_LOG2 words
++subtype addr_t is unsigned(DEPTH_LOG2 downto 0);
+ type addr_table is array(DEPTH-1 downto 0) of addr_t;
+ 
+ -- Gray-code indexing (aka reflected binary code)
+ function idx2gray(n: natural) return addr_t is
+-    constant n0 : addr_t := to_unsigned(n, DEPTH_LOG2);
++    constant n0 : addr_t := to_unsigned(n, DEPTH_LOG2+1);
+     constant n1 : addr_t := shift_right(n0, 1);
+     constant gr : addr_t := n0 xor n1;
+ begin
+@@ -96,6 +96,7 @@
+ signal wr_addr  : addr_t := (others => '0');    -- Write address
+ signal wr_next1 : addr_t := (others => '0');    -- Write address + 1
+ signal wr_next2 : addr_t;                       -- Write address + 2
++signal rd_sync : addr_t;
+ signal wr_limit : addr_t;                       -- Sync'd read address
+ signal wr_incr  : std_logic;                    -- Write-enable
+ 
+@@ -107,6 +108,18 @@
+ signal rd_next  : addr_t;                       -- Read address + 1
+ signal rd_limit : addr_t;                       -- Sync'd write address
+ signal rd_incr  : std_logic;                    -- Read-enable
++
++function ram_addr(p : addr_t) return unsigned is
++ variable v : unsigned(DEPTH_LOG2-1 downto 0) := p(DEPTH_LOG2-1 downto 0);
++begin
++ v(DEPTH_LOG2-1) := v(DEPTH_LOG2-1) xor p(DEPTH_LOG2);
++ return v;
++end function;
++
++-- These registers ARE the Gray-code CDC pointers. Re-encoding into a
++-- one-hot FSM creates combinational logic before the synchronizers.
++attribute fsm_encoding : string;
++attribute fsm_encoding of wr_addr, rd_addr : signal is "none";
+ 
+ begin
+ 
+@@ -125,6 +138,7 @@
+     out_clk     => out_clk);
+ 
+ -- Write-side control.
++wr_limit <= rd_sync xor to_unsigned(3*2**(DEPTH_LOG2-1), DEPTH_LOG2+1);
+ wr_data  <= in_last & in_meta & in_data;
+ wr_next1 <= incr_table(to_integer(wr_addr));
+ wr_next2 <= incr_table(to_integer(wr_next1));
+@@ -156,11 +170,11 @@
+     DWIDTH  => IO_WIDTH + META_WIDTH + 1)
+     port map(
+     wr_clk  => in_clk,
+-    wr_addr => wr_addr,
++    wr_addr => ram_addr(wr_addr),
+     wr_en   => wr_incr,
+     wr_val  => wr_data,
+     rd_clk  => out_clk,
+-    rd_addr => rd_next,
++    rd_addr => ram_addr(rd_next),
+     rd_val  => rd_data);
+ 
+ -- Cross-clock synchronization of each address word.
+@@ -168,7 +182,7 @@
+     u_r2w : sync_buffer
+         port map(
+         in_flag     => rd_addr(n),
+-        out_flag    => wr_limit(n),
++        out_flag    => rd_sync(n),
+         out_clk     => in_clk);
+     u_w2r : sync_buffer
+         port map(

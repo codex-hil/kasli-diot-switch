@@ -1,0 +1,187 @@
+{
+  "status": "PASS_INDEPENDENT_SOAK17_4134144DATA391REPLIES_KD09_HOST_RESTORED",
+  "cases": [
+    {
+      "run": 4200,
+      "count_per_source": 256,
+      "period_cycles": 1000000,
+      "records": 5376,
+      "kernel_drops": 0,
+      "launch_span_ns": 1894638,
+      "busy_proof_span_ns": 965576
+    },
+    {
+      "run": 4201,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1643074,
+      "busy_proof_span_ns": 1398437
+    },
+    {
+      "run": 4202,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1703945,
+      "busy_proof_span_ns": 1143723
+    },
+    {
+      "run": 4203,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1459911,
+      "busy_proof_span_ns": 1737730
+    },
+    {
+      "run": 4204,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1494898,
+      "busy_proof_span_ns": 1191658
+    },
+    {
+      "run": 4205,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1520653,
+      "busy_proof_span_ns": 1486270
+    },
+    {
+      "run": 4206,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1582485,
+      "busy_proof_span_ns": 965947
+    },
+    {
+      "run": 4207,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1425212,
+      "busy_proof_span_ns": 1146197
+    },
+    {
+      "run": 4208,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1330768,
+      "busy_proof_span_ns": 1122860
+    },
+    {
+      "run": 4209,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1500954,
+      "busy_proof_span_ns": 923897
+    },
+    {
+      "run": 4210,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1517444,
+      "busy_proof_span_ns": 1674253
+    },
+    {
+      "run": 4211,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1559271,
+      "busy_proof_span_ns": 1537396
+    },
+    {
+      "run": 4212,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1541594,
+      "busy_proof_span_ns": 2024823
+    },
+    {
+      "run": 4213,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1690261,
+      "busy_proof_span_ns": 1349048
+    },
+    {
+      "run": 4214,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1481216,
+      "busy_proof_span_ns": 947989
+    },
+    {
+      "run": 4215,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1733677,
+      "busy_proof_span_ns": 1175453
+    },
+    {
+      "run": 4216,
+      "count_per_source": 12288,
+      "period_cycles": 100000,
+      "records": 258048,
+      "kernel_drops": 0,
+      "launch_span_ns": 1283433,
+      "busy_proof_span_ns": 1344002
+    }
+  ],
+  "data_frames": 4134144,
+  "replies": 391,
+  "simultaneous_sources": 7,
+  "high_case_count_per_source": 12288,
+  "offered_frequency_multiplier": 10,
+  "actual_max_throughput_measured": false,
+  "raw_binary_sha256": {
+    "physical-results/native-0/capture.bin": "41029ea9be81c693ebb8dea15f493cd511835ce7acb7888e338e1c0aeca9d2eb",
+    "physical-results/native-1/capture.bin": "b4cc7093b6e27333b9f67fd9ebc4d118e2484dee4f8a6dc11dd3b32477063a3b",
+    "physical-results/native-2/capture.bin": "4b53bec589da46f4bdf875b6655a9f938dca36fc6bf22515bc52354048e69936",
+    "physical-results/native-3/capture.bin": "85438f31b3f9b1ae205874e32be06b30d83609554cb33d2171647aa2c695b549",
+    "physical-results/native-4/capture.bin": "640cd4ed8891a0ea835564dcc5eff57771e41ee09100217fe0217509eb91dd15",
+    "physical-results/native-5/capture.bin": "50676ee440a641dd196f56c5d6ff8188524ebc16e6e962385cdc7dd43429f8da",
+    "physical-results/native-6/capture.bin": "e4fa46683a574f1cf1aec6246ff7fe185742cff79175d6e3afb713a9007081e4",
+    "physical-results/native-7/capture.bin": "dce478d8bb4ba4583d5c09962345628baf9c328ac049aa54fea53cd870ff56e1",
+    "physical-results/native-8/capture.bin": "33f7f37c72ac81d7d3a377d90554f4ca993dba10ec761f9f304b23f52b8a50bb",
+    "physical-results/native-9/capture.bin": "622dd0b94733cdea086c84eee6975b3e2aef0b03bbad3c5e6f3c5bca4bf4eafa",
+    "physical-results/native-10/capture.bin": "7a82d410116c7441ff89317b9337d2ee03152de17ffa803b56e2a0b6f2302d6f",
+    "physical-results/native-11/capture.bin": "dbbf14c4b165637b103536bd3ccd31991161e2830cb1f0a65bbcb5ca676e89ab",
+    "physical-results/native-12/capture.bin": "a5d908eb1dc0fa98fb223258b31308984da73e4df09f87f28c8e0d9cace3f894",
+    "physical-results/native-13/capture.bin": "21ac44adedb45655c1eef55d067afd234696402ca0c113c6992367dcd84fec1e",
+    "physical-results/native-14/capture.bin": "2ebf17c179d28e54e7b6ae5537b370a76813b0d9e71f3bffa78dc92f165c1acd",
+    "physical-results/native-15/capture.bin": "6e6ed85eb05c7c920179119cf0b65b9e2f5d1d7622e86e175172c41c6b776f00",
+    "physical-results/native-16/capture.bin": "480bedb7344140d47a6ece3cc9036bd35e514beee25a5f91d3d6312aa1ed3ff0"
+  },
+  "candidate_sha256": "c2c17f8f1c985d1f4bb54b1fdc13d40f76995eb4d8af4b27c77474f89e9b21f8",
+  "golden_sha256": "cad0cdcde78cb3d90dbe38385e77d5292b7d4d2ef2f65716a334337a687fcb8a",
+  "scope": "Known-rate control then16x20s rotating-analyzer windows; byte-exactNIC/FPGA/source/kernel conservation. No wire-FCS, line-rate, continuous soak or physical latency proof",
+  "hardware_commands": false
+}

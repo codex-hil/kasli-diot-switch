@@ -1,0 +1,89 @@
+--- upstream/7series_sync.vhd
++++ adapted/7series_sync.vhd
+@@ -42,6 +42,8 @@
+ -- Note: No impact on timing analysis; refer to UG912.
+ attribute ASYNC_REG : string;
+ attribute ASYNC_REG of in_toggle_d1, in_toggle_d2 : signal is "TRUE";
++-- Explicit primitives need the property on cells, not only their nets.
++attribute ASYNC_REG of D0_reg, D1_reg : label is "TRUE";
+ 
+ -- Custom attribute makes it easy to "set_false_path" on cross-clock signals.
+ -- (Vivado explicitly DOES NOT allow such constraints to be set in the HDL.)
+@@ -129,6 +131,8 @@
+ -- Note: No impact on timing analysis; refer to UG912.
+ attribute ASYNC_REG : string;
+ attribute ASYNC_REG of in_flag_d1, in_flag_d2 : signal is "TRUE";
++-- Explicit primitives need the property on cells, not only their nets.
++attribute ASYNC_REG of D0_reg, D1_reg : label is "TRUE";
+ 
+ -- Custom attribute makes it easy to "set_false_path" on cross-clock signals.
+ -- (Vivado explicitly DOES NOT allow such constraints to be set in the HDL.)
+@@ -225,51 +229,21 @@
+ end sync_reset;
+ 
+ architecture sync_reset of sync_reset is
+-
+-signal sync_reset_p : std_logic := '0';
+-signal out_reset_i  : std_logic := '1';
+-signal countdown    : integer range 0 to HOLD_MIN := HOLD_MIN;
+-
+--- Force retention of the reset signal?
+-attribute DONT_TOUCH : string;
+-attribute DONT_TOUCH of out_reset_i : signal is boolean_to_string(KEEP_ATTR);
+-attribute KEEP : string;
+-attribute KEEP of out_reset_i : signal is boolean_to_string(KEEP_ATTR);
+-
+--- Custom attribute makes it easy to "set_false_path" on cross-clock signals.
+--- (Vivado explicitly DOES NOT allow such constraints to be set in the HDL.)
+-attribute satcat5_cross_clock_dst : boolean;
+-attribute satcat5_cross_clock_dst of countdown, in_reset_p, out_reset_i : signal is true;
+-
+-begin
+-
+--- Synchronize the reset signal.
+-u_sync : sync_buffer
+-    port map(
+-    in_flag     => in_reset_p,
+-    out_flag    => sync_reset_p,
+-    out_clk     => out_clk,
+-    reset_p     => '0');
+-
+--- Asynchronous set, synchronous clear after N cycles.
+-p_count : process(out_clk, in_reset_p)
+-begin
+-    if (in_reset_p = '1') then
+-        out_reset_i <= '1';
+-        countdown   <= HOLD_MIN;
+-    elsif rising_edge(out_clk) then
+-        if (sync_reset_p = '1') then
+-            out_reset_i <= '1';
+-            countdown   <= HOLD_MIN;
+-        elsif (countdown /= 0) then
+-            out_reset_i <= '1';
+-            countdown   <= countdown - 1;
+-        else
+-            out_reset_i <= '0';
+-        end if;
+-    end if;
++-- Assertion is asynchronous, including while out_clk is stopped. Release
++-- traverses at least two destination flops plus the configured minimum hold.
++constant STAGES : positive := HOLD_MIN + 2;
++signal release_pipe : std_logic_vector(STAGES-1 downto 0) := (others=>'1');
++attribute ASYNC_REG : string;
++attribute ASYNC_REG of release_pipe : signal is "TRUE";
++attribute SHREG_EXTRACT : string;
++attribute SHREG_EXTRACT of release_pipe : signal is "NO";
++begin
++assert HOLD_MIN >= 0 report "sync_reset HOLD_MIN must be nonnegative" severity failure;
++process(out_clk, in_reset_p)
++begin
++ if in_reset_p='1' then release_pipe <= (others=>'1');
++ elsif rising_edge(out_clk) then release_pipe <= release_pipe(STAGES-2 downto 0) & '0';
++ end if;
+ end process;
+-
+-out_reset_p <= out_reset_i;
+-
+-end;
++out_reset_p <= release_pipe(STAGES-1);
++end;

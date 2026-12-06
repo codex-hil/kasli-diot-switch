@@ -1,0 +1,90 @@
+--- upstream/eth_statistics.vhd
++++ adapted/eth_statistics.vhd
+@@ -188,22 +188,39 @@
+ signal evt_ptp_tx_err   : std_logic;
+ signal evt_ptp_rx_err   : std_logic;
+ signal status_async     : cfgbus_word;
++signal rx_bundle,rx_snapshot : std_logic_vector(4*COUNT_WIDTH+TFREQ_WIDTH-1 downto 0);
++signal tx_bundle,tx_snapshot : std_logic_vector(2*COUNT_WIDTH+TFREQ_WIDTH-1 downto 0);
++signal safe_rx_freq,safe_tx_freq : tfreq_t;
++
+ 
+ begin
+ 
+ -- Drive top-level outputs.
+-bcst_bytes  <= lat_bcst_bytes;
+-bcst_frames <= lat_bcst_frames;
+-rcvd_bytes  <= lat_rcvd_bytes;
+-rcvd_frames <= lat_rcvd_frames;
+-sent_bytes  <= lat_sent_bytes;
+-sent_frames <= lat_sent_frames;
+ err_mii     <= lat_err_mii;
+ err_ovr_tx  <= lat_err_ovr_tx;
+ err_ovr_rx  <= lat_err_ovr_rx;
+ err_pkt     <= lat_err_pkt;
+ err_ptp_tx  <= lat_err_ptp_tx;
+ err_ptp_rx  <= lat_err_ptp_rx;
++
++-- Bundled snapshots cross through a closed-loop mailbox; CSR logic only
++-- reads destination-domain registers. No direct async snapshot-to-CSR path.
++rx_bundle <= std_logic_vector(lat_bcst_bytes & lat_bcst_frames & lat_rcvd_bytes & lat_rcvd_frames & unsigned(lat_rx_freq));
++tx_bundle <= std_logic_vector(lat_sent_bytes & lat_sent_frames & unsigned(lat_tx_freq));
++u_snapshot_rx:entity work.cdc_snapshot generic map(WIDTH=>rx_bundle'length)
++ port map(src_clk=>rx_clk,dst_clk=>status_clk,reset_p=>rx_reset_p,
++ src_update=>stats_req_rx,src_data=>rx_bundle,dst_data=>rx_snapshot);
++u_snapshot_tx:entity work.cdc_snapshot generic map(WIDTH=>tx_bundle'length)
++ port map(src_clk=>tx_clk,dst_clk=>status_clk,reset_p=>tx_reset_p,
++ src_update=>stats_req_tx,src_data=>tx_bundle,dst_data=>tx_snapshot);
++bcst_bytes <= unsigned(rx_snapshot(4*COUNT_WIDTH+TFREQ_WIDTH-1 downto 3*COUNT_WIDTH+TFREQ_WIDTH));
++bcst_frames <= unsigned(rx_snapshot(3*COUNT_WIDTH+TFREQ_WIDTH-1 downto 2*COUNT_WIDTH+TFREQ_WIDTH));
++rcvd_bytes <= unsigned(rx_snapshot(2*COUNT_WIDTH+TFREQ_WIDTH-1 downto COUNT_WIDTH+TFREQ_WIDTH));
++rcvd_frames <= unsigned(rx_snapshot(COUNT_WIDTH+TFREQ_WIDTH-1 downto TFREQ_WIDTH));
++safe_rx_freq <= signed(rx_snapshot(TFREQ_WIDTH-1 downto 0));
++sent_bytes <= unsigned(tx_snapshot(2*COUNT_WIDTH+TFREQ_WIDTH-1 downto COUNT_WIDTH+TFREQ_WIDTH));
++sent_frames <= unsigned(tx_snapshot(COUNT_WIDTH+TFREQ_WIDTH-1 downto TFREQ_WIDTH));
++safe_tx_freq <= signed(tx_snapshot(TFREQ_WIDTH-1 downto 0));
+ 
+ -- Receive clock domain.
+ p_async_rx : process(rx_clk, rx_reset_p)
+@@ -366,7 +383,7 @@
+     out_clk     => status_clk);
+ 
+ -- Calculate the difference between the latched frequencies.
+-delta_freq <= lat_tx_freq - lat_rx_freq;
++delta_freq <= safe_tx_freq - safe_rx_freq;
+ 
+ -- Synchronize the status word.
+ status_async <= port_rate & x"00" & port_status;
+@@ -396,7 +413,7 @@
+     out_clk     => status_clk);
+ u_pkt_err : sync_toggle2pulse
+     port map(
+-    in_toggle   => err_port.mii_err,
++    in_toggle   => err_port.pkt_err,
+     out_strobe  => evt_pkt_err,
+     out_clk     => status_clk);
+ 
+@@ -428,17 +445,17 @@
+ 
+         -- Working counters are updated after each event.
+         wrk_err_mii      <= accum_err(
+-            wrk_err_mii,    evt_mii_err,    stats_req_tx);
++            wrk_err_mii,    evt_mii_err,    stats_req_st);
+         wrk_err_ovr_tx   <= accum_err(
+-            wrk_err_ovr_tx, evt_ovr_tx,     stats_req_tx);
++            wrk_err_ovr_tx, evt_ovr_tx,     stats_req_st);
+         wrk_err_ovr_rx   <= accum_err(
+-            wrk_err_ovr_rx, evt_ovr_rx,     stats_req_tx);
++            wrk_err_ovr_rx, evt_ovr_rx,     stats_req_st);
+         wrk_err_pkt      <= accum_err(
+-            wrk_err_pkt,    evt_pkt_err,    stats_req_tx);
++            wrk_err_pkt,    evt_pkt_err,    stats_req_st);
+         wrk_err_ptp_tx   <= accum_err(
+-            wrk_err_ptp_tx, evt_ptp_tx_err, stats_req_tx);
++            wrk_err_ptp_tx, evt_ptp_tx_err, stats_req_st);
+         wrk_err_ptp_rx   <= accum_err(
+-            wrk_err_ptp_rx, evt_ptp_rx_err, stats_req_tx);
++            wrk_err_ptp_rx, evt_ptp_rx_err, stats_req_st);
+     end if;
+ end process;
+ 
